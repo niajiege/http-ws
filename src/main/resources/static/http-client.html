@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>http-client</title>
+</head>
+<body>
+<button onclick="sendRequest()">发起HTTP长连接请求</button>
+<div id="result"></div>
+
+<script>
+    function sendRequest() {
+        //每次点击都创建新的xhr实例，同时复用连接
+        const xhr = new XMLHttpRequest();
+        xhr.open('Get', 'http://localhost:8080/http/longConn', true);
+        //强制开启Keep-Alive（Java后端HTTP/1.1默认支持）
+        xhr.setRequestHeader("Connection", "keep-alive")
+
+        xhr.onload = function () {
+            document.getElementById('result').innerHTML += this.responseText + '<br>'
+        }
+        alert("已发送")
+        xhr.send();//次点击才发起请求，服务端才响应
+
+    }
+</script>
+
+</body>
+</html>
